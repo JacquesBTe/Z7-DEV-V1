@@ -1,0 +1,488 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">11/28/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">5:09:44 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:03</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\Public\Documents\Altium\Z7-DEV-V1\Z7-DEV-V1.PcbDoc" class="file"><acronym title="C:\Users\Public\Documents\Altium\Z7-DEV-V1\Z7-DEV-V1.PcbDoc">C:\Users\Public\Documents\Altium\Z7-DEV-V1\Z7-DEV-V1.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+</table>
+</td>
+</table><a name="ID0DFA5JSWPQN23LUGJLCTOYDVG2UQQMIZRMTWSGK1M5O4K0SCKLG"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDGUUFITUTWTACKEWRX2R4LBZGONW0UUCC2S03JEBGWIBHMS2EHGFI">Clearance Constraint (Gap=0.1mm) (OnLayer('L3 (PWR)')),(OnLayer('L3 (PWR)'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDE54NXJUIUHBSDYKRBFNDIQLQHNDERP5OPPGKBRDDKUT0I3VA2P2L">Clearance Constraint (Gap=0.25mm) (InNet('CGND')),(InNet('GND'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWLQ4H5BNVHO0HU0RHMT2OR0YUM1GV45HP5LVVAEEY50TKXIHE2QC">Clearance Constraint (Gap=0.1mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDF05MGUI3KG3DFNB4YXJN5WV0WCSEOSBME0DQ3PMK5GBMPBBDCIGD">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDIKLPQB3RSLNRJFXDHXCA13WVFLXA2VMLQ5ITYHGGX0PYIXPSZMB">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3D4B1AUPGXFEBQSZXEC0XGZUXM22HTEIM0USIZBXM2GSDMUXKBWO">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLZGGHIQQTCJMFESD1RZ53TZXKSDN3VYNVDPV2F1SXPZISK4YRWL">Width Constraint (Min=0.1mm) (Max=0.123mm) (Preferred=0.101mm) (InNetClass('S50'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDD3K20XVMZJOKJSTCSY3RHYWMKLO3AZTWC5TCPMAELIKPSHA5BEM">Width Constraint (Min=0.09mm) (Max=5mm) (Preferred=0.1mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDQEG2OV2RGY1ZOGXH4EDYEKKH5OHXVGVU5HJOCPCYU3K1F0BTTUAI">Routing Topology Rule(Topology=Daisy_Simple) (InNetClass('DDR_ACC'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDR402UXZBDNPHC34KRPTOTDY04FLQ4OANCTLZ55KZ4K3RCQNZCCPP">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLI1VQU4Y0P3ECNHOXKROMWA3JHALXFWCQVUXYTF34YSOZSJFCZYG">Power Plane Connect Rule(Direct Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDIDPRK1JRQ30YGR5ETPPVLVDTDJ0CO42QXZNYBBMELPOMA3OOQAJI">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.3mm) (Air Gap=0.25mm) (Entries=4) (IsPad and HoleSize &gt; 0)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDC4T3AIEK4MWAE4NNVGFWWNOTKMFW4POVHATZLAMDNCOOT2KYBHQF">Minimum Annular Ring (Minimum=0.075mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDYFKX1A0BAYIKLMZZ5WGOBK5XTFHTCB3APRUIB1MSKXUEG3Q4LRWC">Minimum Annular Ring (Minimum=0mm) (IsVia)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSRK04UBS025WMHC5ND2EN2CRO2MZHAAIUB3F0N0DSC4WOYTDARH">Acute Angle Constraint [Tracks Only] (Minimum=89.000) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFXMQPXNIHA0ZBVWJVDSG4ADBMLPICCZNJX11U3B0CM1IAM4BTDQN">Hole Size Constraint (Min=0.15mm) (Max=6.3mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDIGHZNNCNDMWGGBEHSXDXSCAURHCHCYT0LDYXW5F1HXWLTZJUJGPB">Hole To Hole Clearance (Gap=0.45mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3KXI22VBFNVJHYOOAIXCNXZMKEPWYMHAI2W3PRNPWR3EQ5AYJYMK">Hole To Hole Clearance (Gap=0.2mm) (IsVia),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID0UYWYKSMVDYHLVIELMYOPQ2XHINVH1XJVJVEYFCWEIGYN1EVFL0J">Minimum Solder Mask Sliver (Gap=0.1mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDONZU2AQ5CODPKSHVBI5YD3HZRNPP0ZZYNNJ1GPDCCVYLXV2P0BEJ">Silk To Solder Mask (Clearance=0.15mm) (IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID2RBVOMULXRRXDKPDJHU4WXNMTDK0PQ5I4F04LYOWJSMUO2LFCWZF">Silk to Silk (Clearance=0mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBUK3GEASCQRTKH21RJADVRZLAKGTIRLPWFTLJ5B1KHQDJQZDGC3B">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID1P0LFIIU3XS4K15RFBTM1HYUKDMXFWNTPBZ2DYIUHC3Q1HUYDFJC">Board Clearance Constraint (Gap=0mm) (IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDO3YEE3YIQNPBPQVVRRLBFIUFKKFBAJR2AHVZ2WLSOKCHYMDU5FPM">Board Clearance Constraint (Gap=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDW2SLEVQNTNNNO5FCEN3LUGJG5BMQQC0AMX4U0OGEN32OHGZLDTON">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ10'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDHPZAYQKZL0ZGCGWI55YD3PXIWK03AVCON5SBN5M5W5MK5UDF2JX">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ9'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDV3BP1HHJE0W2E3HSIG5ISTEUPMWB2TI4LBRBGXKUZQPZEL2LDH2G">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ23'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBW4ILBQDC0NOEANCD11CRFFF5GPAY3NOE3H4PAJ3M5C1IYT0WGQL">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ8'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDC3ZGEK4ABT1BG0VR1DR31PJVHJVITLW450DHTINTZBEKATBH4NP">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ17'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDMMPNXVS21UAXBSGNYLSK4V0ZKEWVJR2HNAMZGFKFT4WQ4PCYALSM">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ12'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDMP0KSMOP5DRIIF0H5IE4LVSUMISVA524MMCK2QL0B4BP520IADPK">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ21'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDXSOHBW23JT1CLWIDADMKQGMZ0ESQJ1UGZFZTITEK2MGERUUWFLTB">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ19'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSZ34S4AOCEUAF4PBGIB0MPXSWM4ZLKEHP3SYTJCYR1I4WDAFIS5O">Matched Lengths(Delay Tolerance=100ps) (InNetClass('ULPI'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDHWTZKYDYK4XXEXJ3IBIJX1MUZC3YUWWRCLXZ1MEJDY524EZ05M1O">Matched Lengths(Delay Tolerance=10ps) (InxSignalClass('DDR_ACC_SEG2'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWMJOX4APSIO0GKV4B1SYDTFKGDIA5JUOJEGWVOD1B0I0QOVLQENE">Matched Lengths(Delay Tolerance=50ps) (InNetClass('RGMII_RX'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDOKA5525HBDQRNMIUHTSQASEG2I5XWBMDYWLIPTBZ4SSQABX2PQYO">Matched Lengths(Delay Tolerance=50ps) (InNetClass('RGMII_TX_PHY'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXN4DQNFD3LWO0UDSGO5HHR2BFLEQVQDDSM3FMLCCUY2BGSZQMOK">Matched Lengths(Delay Tolerance=50ps) (InNetClass('ETH_MDI'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID5WTE43533B3ZOYR31A2S1BUMREMW1NRQJHJWQ3CK5DCSTVYZA5IC">Matched Lengths(Delay Tolerance=10ps) (InNetClass('DDR_BL2'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDBR3ZWXDZMCCWPYLPOEMXNSUN0FXYQNJPLOX5BWNK2BRJFKUCO4CM">Matched Lengths(Delay Tolerance=10ps) (InNetClass('DDR_BL3'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID5JM0XYWFLWLIOUBHHUB4CAU1PNMSG5MYENN4XJK5IJOC3N53JTVE">Matched Lengths(Delay Tolerance=10ps) (InNetClass('DDR_BL1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID0DXRV3WT4VTNOI0OZ5GDVWGUZJWMU4PD10YMD0LVHRFSPKR1R1PM">Matched Lengths(Delay Tolerance=10ps) (InxSignalClass('DDR_ZYNQ_ACC'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDKTO1532SIRWJP3HWWCL0DUBTDJCKKQD4NZ1VXGE3POXBALTFVEH">Matched Lengths(Delay Tolerance=10ps) (InNetClass('DDR_BL0'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID2Q05ITA3UDEBGTDCDLWZW4AMODDQ1TGVYTAPNDDL03FDUMPWSSKB">Matched Lengths(Delay Tolerance=50ps) (InNetClass('RGMII_RX_PHY'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDDNCC24GPJ0COFG1USYQM1OGP0MIZAOLG1KPFO1HTWZMC2ZGQP31L">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ22'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAO0TBH0UKBXRGRY12XPIAPBODF1CR12BMFAJ3GK4T3QIN5DJMBXG">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ11'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDPCRJGBSM40UTCD1EMYJTFKMKWL1Q1QWEWWYLCZKO34HUJDY5240">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ16'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDBGKCH2HYIZ55H2E3TVNFHQCZ0LSBH4JPJOJ0NPOVZOFWR0WI2JJB">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ20'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFXOMLDE1Q4XMMZGXJLXDCDOL2H5PFJUIM2SBBOGIWIZAOM31XBH">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ18'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHZ5NHUYFR5REN0D24KYTBEOBUCHNXM3O2V0KN5FXTTV0ZPLCYXN">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ13'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID4NLUQXUU5FJZJDRMGIULQEDMSOGPQKVO0DH5FWFTXUEQOBJFPKFD">Matched Lengths(Delay Tolerance=50ps) (InNetClass('QSPI') And Not InNet('QSPI_CLK') And Not InNet('FLASH_CLK_M4'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAU3F22G1LEQZMX3FZJA4UWJ3EI1CZDMI3T5XSEPHKCGT51AH2VAF">Matched Lengths(Delay Tolerance=50ps) (InNetClass('EMMC') And Not InNet('SD_CLK') And Not InNet('EMMC_CLK'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDII012SDUOMEBIJVR5QZZ0J5GVMSZOCSGL3EUYMNAE5G2SY3JLHG">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ14'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID10M0NDMRNALKPL0STA2HZM5MVHSTPPPLGEDW2THX5NZNXASTAEL">Matched Lengths(Delay Tolerance=10ps) (InNet('DDR_DQ15'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDHZVUJTK4CYHBNS1PGNF01SRFRW05X2IEWCU5HH1PMF2HZBFEYPC">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br></body>
+</html>

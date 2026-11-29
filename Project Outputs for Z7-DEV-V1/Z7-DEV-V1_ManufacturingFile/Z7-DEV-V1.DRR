@@ -1,0 +1,31 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: Z7-DEV-V1.PcbDoc   11/28/2026  5:50:39 PM
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : L1 (Sig) to L10 (Sig)
+ASCII Plated RoundHoles File : Z7-DEV-V1-RoundHoles-Plated.TXT
+ASCII Non-Plated RoundHoles File : Z7-DEV-V1-RoundHoles-NonPlated.TXT
+ASCII Plated SlotHoles File : Z7-DEV-V1-SlotHoles-Plated.TXT
+ASCII Plated RectHoles File : Z7-DEV-V1-RectHoles-Plated.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      6mil (0.15mm)                                             Round             529       PTH        34.42inch (874.35mm)
+T2      8mil (0.2mm)                                              Round             287       PTH        36.65inch (930.85mm)
+T3      12mil (0.3mm)                                             Round             202       PTH        29.89inch (759.20mm)
+T4      16mil (0.4mm)                                             Round             157       PTH        19.67inch (499.71mm)
+T5      24mil (0.6mm)                                             Slot              8         PTH        4.57inch (116.03mm)
+T6      35mil (0.9mm)                                             Round             10        PTH        0.91inch (23.16mm)
+T7      39mil (1mm)                                               Rectangle         3         PTH        1.26inch (31.92mm)
+T8      41mil (1.05mm)                                            Round             4         PTH        0.52inch (13.25mm)
+T9      43mil (1.1mm)                                             Round             6         PTH        0.50inch (12.70mm)
+T10     65mil (1.65mm)                                            Round             2         PTH        0.61inch (15.49mm)
+T11     126mil (3.2mm)                                            Round             4         PTH        10.01inch (254.34mm)
+T12     24mil (0.6mm)                                             Round             4         NPTH       1.18inch (30.07mm)
+T13     33mil (0.85mm)                                            Round             2         NPTH       1.97inch (50.00mm)
+T14     49mil (1.25mm)                                            Round             2         NPTH       1.97inch (50.00mm)
+T15     128mil (3.25mm)                                           Round             2         NPTH       0.45inch (11.43mm)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              1222
+
+Total Processing Time (hh:mm:ss) : 00:00:01

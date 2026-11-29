@@ -1,0 +1,5 @@
+Layer Pairs Export File for PCB: C:\Users\Public\Documents\Altium\Z7-DEV-V1\Z7-DEV-V1.PcbDoc
+LayersSetName=Top_Bot_Plated_Thru_Holes|DrillFile=z7-dev-v1-roundholes-plated.txt|DrillLayers=gtl,g1,g2,g3,g4,g5,g6,g7,g8,gbl
+LayersSetName=Top_Bot_Plated_Slot_Holes|DrillFile=z7-dev-v1-slotholes-plated.txt|DrillLayers=gtl,g1,g2,g3,g4,g5,g6,g7,g8,gbl
+LayersSetName=Top_Bot_Plated_Rect_Holes|DrillFile=z7-dev-v1-rectholes-plated.txt|DrillLayers=gtl,g1,g2,g3,g4,g5,g6,g7,g8,gbl
+LayersSetName=Top_Bot_NonPlated_Thru_Holes|DrillFile=z7-dev-v1-roundholes-nonplated.txt|DrillLayers=gtl,g1,g2,g3,g4,g5,g6,g7,g8,gbl

@@ -1,0 +1,15 @@
+Output: NC Drill Files
+Type  : NC Drill
+From  : Project [Z7-DEV-V1.PrjPcb]
+   Generated File[Z7-DEV-V1-RoundHoles-Plated.TXT]
+   Generated File[Z7-DEV-V1-RoundHoles-NonPlated.TXT]
+   Generated File[Z7-DEV-V1-SlotHoles-Plated.TXT]
+   Generated File[Z7-DEV-V1-RectHoles-Plated.TXT]
+   Generated File[Z7-DEV-V1.LDP]
+   Generated File[Z7-DEV-V1.DRR]
+
+
+Files Generated   : 6
+Documents Printed : 0
+
+Finished Output Generation At 5:50:40 PM On 11/28/2026
